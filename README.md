@@ -80,6 +80,8 @@ These settings are unnecessary at 96MB and do not increase firmware-allocated me
 
 ### Other settings
 
+This fork includes a [Dell Tiger Lake Deep Idle wake configuration](docs/dell-tiger-lake-deep-idle.md) with the WhateverXe #203 patch and an optional power-button SSDT.
+
 - On a Tiger Lake laptop whose internal eDP panel goes dark as macOS takes over from the boot screen, try `-wex-tgl-edp-keep`. It can keep the working firmware display mode at startup, including its lower color depth. Remove the argument to let macOS select the depth normally.
 - Add `SSDT-PNLF` for internal-display brightness control.
 - GPU selection is automatic; a `device-id` override is normally unnecessary.
