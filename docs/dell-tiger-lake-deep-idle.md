@@ -1,6 +1,6 @@
 # Deep Idle wake on a Dell Tiger Lake laptop
 
-This branch combines the WhateverXe 0.8.6 CSB restoration patch with an optional ACPI table for power-button wake on the tested Dell. The test system used an Intel Core i5-1135G7, Intel Iris Xe (8086:9A49), macOS Tahoe 26.7.3 (25G342), OpenCore 1.0.8, and S0ixStandby 0.5.19.
+This branch combines WhateverXe 0.8.7 with the CSB restoration patch and the optional ACPI table for power-button wake. The hardware results below were recorded with the [patched 0.8.6 build](https://github.com/agostino64/WhateverXe/tree/296ead2dd84d0d5f82cad70e25871f5bb7788454) on a Dell Latitude 3420 with an Intel Core i5-1135G7, Intel Iris Xe (8086:9A49), macOS Tahoe 26.7.3 (25G342), OpenCore 1.0.8, and S0ixStandby 0.5.19. The 0.8.7 integration still needs a sleep and wake test on this hardware.
 
 ## What changed
 
@@ -21,7 +21,7 @@ ioreg -p IODeviceTree -rn PBTN -d1 -lw0 | grep acpi-wake
 
 For an initial test, save your work and use an RTC alarm as a fallback. Schedule `sudo pmset relative wake 120`, enter sleep, and briefly press the power button well before the deadline. In the power log, look for `Wake from Deep Idle` with `PBTN/User` or `PBTN/UserActivity Assertion`.
 
-## Observed result
+## Observed result with patched 0.8.6
 
 Before the SSDT, three controlled cycles recovered at the scheduled RTC alarm while the button test failed. The ACPI table made GPE `0x6e` visible as a Deep Idle wake source and three short tests on AC power resumed through `PBTN`, after 8, 6 and 9 seconds. S0ixStandby reported sleep type 7 and `GPE 0x6e (EC)` as the last wake source.
 
